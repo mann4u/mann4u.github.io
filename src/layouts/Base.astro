@@ -1,0 +1,43 @@
+---
+import { siteTitle, siteDescription } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = siteDescription } = Astro.props;
+const navigation = [
+  { href: '/', label: '首页' },
+  { href: '/archive/', label: '文章列表' },
+  { href: '/about/', label: '关于' },
+];
+const isActive = (href: string) => href === '/'
+  ? Astro.url.pathname === '/'
+  : Astro.url.pathname.startsWith(href);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · ${siteTitle}` : siteTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">跳到正文</a>
+    <div class="topbar"><div class="shell">FOOLMANN.COM</div></div>
+    <header class="masthead shell">
+      <a class="site-title" href="/">{siteTitle}</a>
+      <p class="site-description">{siteDescription}</p>
+      <nav aria-label="主导航">
+        {navigation.map(({ href, label }) => (
+          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="content" class="shell"><slot /></main>
+    <footer class="site-footer shell">© {new Date().getFullYear()} {siteTitle}</footer>
+  </body>
+</html>

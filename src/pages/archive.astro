@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts } from '../lib/posts';
+import { formatDate } from '../lib/date';
+
+const years = [...new Set(posts.map((post) => post.pubDate.slice(0, 4)))];
+---
+<Base title="文章列表">
+  <div class="reading-width">
+    <h1 class="page-title">文章列表</h1>
+    {years.map((year) => (
+      <section class="archive-year" aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`}>{year}</h2>
+        <ul class="archive-list">
+          {posts.filter((post) => post.pubDate.startsWith(year)).map((post) => (
+            <li><time datetime={post.pubDate}>{formatDate(post.pubDate)}</time><a href={post.url}>{post.title}</a><span class="archive-category">{post.category}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

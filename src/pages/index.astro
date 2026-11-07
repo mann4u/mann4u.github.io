@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts } from '../lib/posts';
+import { formatDate } from '../lib/date';
+---
+<Base>
+  <h1 class="sr-only">最新文章</h1>
+  <div class="post-grid">
+    {posts.map((post, index) => (
+      <article class:list={['post-card', { featured: index === 0 }]}>
+        <p class="post-meta"><span>{post.category}</span><span class="meta-line" aria-hidden="true"></span><time datetime={post.pubDate}>{formatDate(post.pubDate)}</time></p>
+        <h2><a href={post.url}>{post.title}</a></h2>
+        <p class="excerpt">{post.description}</p>
+        <a class="read-more" href={post.url} aria-label={`阅读：${post.title}`}>阅读更多 <span aria-hidden="true">→</span></a>
+      </article>
+    ))}
+  </div>
+</Base>
