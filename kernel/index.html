@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mann 的个人工作台：项目、文章、个人介绍和插件实验。">
+<title>Mann · Personal Workspace</title>
+<link rel="icon" href="/kernel/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/kernel/style.css">
+<script type="module" src="/kernel/runtime.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="#home"><span class="brand-glyph">m<span>.</span></span><span><strong>Mann</strong><small>WORKSPACE / 01</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="navigation" aria-label="工作台导航"><a href="#home">概览</a><a href="#manager">插件管理</a></nav>
+  <div class="sidebar-bottom"><div class="instance"><span class="dot"></span><span>STATIC HOST <small>GitHub Pages</small></span></div><a href="https://github.com/mann4u" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</aside>
+<div class="workspace">
+  <header class="toolbar"><div class="breadcrumb"><span>mann4u</span><span class="slash">/</span><strong id="crumb">overview</strong></div><button type="button" id="command-open" class="command-trigger" aria-haspopup="dialog"><span>⌕</span> 命令 / 搜索 <kbd>Ctrl K</kbd></button></header>
+  <main id="main" tabindex="-1">
+    <section id="home" class="view">
+      <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span> PERSONAL WORKSPACE</div><h1>Hey, I'm Mann<span>.</span></h1><p>不止是博客。这里是我的个人探索空间，围绕项目、写作和 AI Agent，不断扩展。</p><div class="hero-actions"><a class="primary" href="https://github.com/mann4u" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="secondary" href="#manager">查看插件架构 →</a></div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="core">m<span>.</span><small>HOST</small></div><span class="node n1">01</span><span class="node n2">02</span><span class="node n3">03</span><span class="node n4">04</span></div></div>
+      <div class="section-heading"><div><p class="eyebrow">EXTENSIONS</p><h2>我的工作空间</h2></div><a href="#manager" class="text-link" id="home-status">加载插件…</a></div>
+      <div id="cards" class="cards" aria-live="polite"></div>
+      <noscript><p>JavaScript 未启用，插件宿主无法加载。仍可直接打开 <a href="/archive/">原有博客</a> 和 <a href="https://github.com/mann4u">GitHub</a>。</p></noscript>
+      <div class="footnote"><span>01 / FRAMEWORK</span><p>受到 DeepSeek Harness 的可组合架构启发。每个功能都是可替换的插件；公开站点不运行远程 AI。</p></div>
+    </section>
+    <section id="module" class="view" hidden>
+      <a href="#home" class="text-link">← 返回概览</a>
+      <div class="section-heading"><div><p id="module-label" class="eyebrow">PLUGIN</p><h1 id="module-title"></h1><p id="module-desc" class="muted"></p></div><button type="button" class="secondary" id="reload">重新加载</button></div>
+      <div id="module-status" class="notice" role="status"></div>
+      <div id="frame-slot"></div>
+    </section>
+    <section id="manager" class="view" hidden>
+      <p class="eyebrow">CONTROL PLANE / LOCAL</p><h1 class="page-title">插件管理</h1><p class="muted">独立构建、加载、停用和恢复。下方开关只影响当前浏览器；仓库级配置在 plugins.config.json。</p>
+      <div class="metrics"><div><small>已发现</small><strong id="count-all">—</strong></div><div><small>已启用</small><strong id="count-on">—</strong></div><div><small>构建异常</small><strong id="count-bad">—</strong></div></div>
+      <div id="manager-list" class="manager-list"></div><button type="button" id="reset" class="secondary">恢复本机默认配置</button>
+      <div class="footnote"><span>ISOLATION POLICY</span><p>插件在独立沙箱 iframe 中运行，不共享父页面 DOM；加载超时或报错会被局部标记。宿主与其他插件仍可使用。浏览器卡死、共享构建工具故障等极端情况不属于完全隔离保证。</p></div>
+    </section>
+    <footer>© Mann <span>·</span> <a href="https://github.com/mann4u/mann4u.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a></footer>
+  </main>
+</div>
+</div>
+<dialog id="commands" aria-labelledby="command-heading"><div class="dialog-head"><strong id="command-heading">命令面板</strong><button id="command-close" class="icon-button" type="button" aria-label="关闭">×</button></div><input id="command-query" type="search" placeholder="搜索插件 / 输入名称…" autocomplete="off"><div id="command-list"></div><p class="muted command-help">本地快速导航，不调用大模型。</p></dialog>
+</body>
+</html>

@@ -1,27 +1,66 @@
-# foolmann.com 个人博客
+# Mann · Personal Workspace
 
-这是一个尚未上线的 Astro 静态博客骨架。站名暂用“个人博客”。
+[在线工作台](https://mann4u.github.io/) · 受 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 **Everything is a Plugin** 架构启发。
 
-目前包含首页、按年份排列的文章列表、关于和 9 篇明确标注的示例文章，跨 2024—2026 年。当前阶段暂不提供留言板。没有更改域名、邮箱或任何线上服务。
+这是运行在 GitHub Pages 的静态个人工作台，而不是已部署的 DeepSeek Harness 服务。公开站点不保存 API Key，不暴露本地 Agent 或 shell。
 
-## 第一次打开本地预览
-
-在 Mac 的“终端”中进入博客文件夹，然后运行：
+## 本地运行
 
 ```sh
-npm install
-npm run dev
+npm ci
+npm test
+npm run build
+npm run preview
 ```
 
-打开终端显示的 Local 地址，通常为 http://127.0.0.1:4321/ 。预览时保持终端窗口打开；按 Control+C 可以停止。
+访问 http://127.0.0.1:4321/ 。`npm run dev` 会先构建再启动预览服务；编辑后重新构建即可。原有 Astro 博客作为独立插件依旧可用。
 
-依赖已安装，`npm run build` 已通过，成功生成全部 12 个页面。已通过浏览器检查首页、跨年份归档和全部文章页面；桌面、平板、手机宽度下分别显示三列、两列、单列文章卡片。目前仍未部署上线。请一并保存 package-lock.json，以固定依赖版本。
+## 架构
 
-## 以后再做
+- `kernel/`：极小静态宿主，负责导航、清单加载、插件状态、命令面板和运行时隔离。
+- `plugins/<id>/`：独立插件，包含自己的 `plugin.json`、`site/` 和可选 `build.mjs`。
+- `scripts/build.mjs`：扫描每个插件的声明，分别构建，异常时跳过该插件并在目录清单中标记失败。
+- `plugins.config.json`：站点级停用列表。用户在插件管理器中的开关只作用于当前浏览器。
+- `dist/plugins/catalog.json`：版本化机器可读能力清单；`dist/llms.txt` 提供公开 Agent 导航。
+- `plugins/blog/astro/`：迁移的 Astro 博客源码。成功构建时保留 `/archive/`、`/posts/*/`、`/about/` 原链接。
 
-- 改站名与副标题：`src/site.ts`。
-- 修改第一篇示例文章：`src/pages/posts/hello.md`。
-- 新文章放到同一目录，沿用文章顶部的标题、摘要、日期、分类和布局字段；首页与文章列表会自动读取。
-- 修改关于页面：`src/pages/about.astro`。
-- 正式部署前运行 `npm run build`，再检查生成的网站。
-- 托管与域名绑定留到后续阶段；先核对 Squarespace 的现有解析及 Google Workspace 邮箱记录。
+## 增加、停用、移除插件
+
+将独立目录放在 `plugins/`，例如：
+
+```text
+plugins/hello/
+  plugin.json
+  site/
+    index.html
+```
+
+`plugin.json`：
+
+```json
+{
+  "id": "hello",
+  "title": "Hello",
+  "subtitle": "EXAMPLE",
+  "description": "一个独立插件",
+  "version": "1.0.0",
+  "order": 50,
+  "entry": "index.html",
+  "tags": ["example"]
+}
+```
+
+插件 HTML 引用 `/kernel/plugin-sdk.js`（defer）进行就绪与异常状态通知。可选引用 `/kernel/plugin.css`，或使用完全独立的样式。插件在无同源权限的 sandbox iframe 内运行，其链接如需新窗口应使用 target="_blank" rel="noopener noreferrer"。
+
+可选 `"build": "build.mjs"`：构建进程在该插件目录启动，接收两个参数（插件输出目录、迁移路由输出目录）。本项目只允许既有博客导出指定的兼容路由。其他插件只拥有自己的挂载路径。请勿执行不可信的构建脚本。
+
+- 站点级停用：在 `plugins.config.json` 中把插件 ID 放进 `disabled`。
+- 本机停用：在网站的插件管理器点击停用。
+- 删除：移除插件目录，重新构建。宿主无需改代码。
+- 出错：无效清单、缺失入口或构建进程失败不会阻止其余插件发布。浏览器中未就绪或未捕获错误会局部显示故障。实验室有真实的异常测试按钮。
+
+**隔离边界**：构建脚本以当前开发者权限运行，并非操作系统沙箱；运行时 iframe 不共享宿主 DOM，但浏览器资源耗尽、共享宿主代码错误、公共依赖故障不能保证完全隔离。真实外部插件与 AI Agent 需要额外安全边界。
+
+## DSH 接入方向
+
+看 [docs/architecture.md](docs/architecture.md)。目前实现静态 presentation host；完整 DSH 是未来的 Agent 服务层，尚未接入。

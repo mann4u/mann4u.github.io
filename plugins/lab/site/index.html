@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验室</title><link rel="stylesheet" href="/kernel/plugin.css"><script defer src="/kernel/plugin-sdk.js"></script></head><body>
+<span class="eyebrow">04 / LAB</span><h1>Harness Lab</h1><p>探索「Everything is a plugin」在个人网站中的实际应用。</p>
+<div class="flow"><div><small>01 / AVAILABLE</small><strong>静态 Web 宿主</strong>发现插件、导航、就绪握手与故障管理。</div><div><small>02 / AVAILABLE</small><strong>独立插件</strong>每个插件拥有独立目录、清单和沙箱页面。</div><div><small>03 / PLANNED</small><strong>DSH Agent 服务</strong>未来在独立的受限 Node.js 服务中运行，公开站点仅连接只读网关。</div></div>
+<section class="section"><h2>故障隔离实测</h2><p>点击下方按钮会让本实验插件主动抛出真实的 JavaScript 异常。宿主会标记故障，你仍能返回概览、打开其他插件，或者重新加载本插件。</p><button type="button" class="danger" id="fail">触发本插件异常</button></section>
+<p class="notice">当前没有接入任何真实模型、AI API Key 或 DeepSeek Harness 后端。<a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">DeepSeek Harness 官方项目 ↗</a></p>
+<script>document.getElementById('fail').addEventListener('click',()=>{throw new Error('Intentional lab failure')});</script>
+</body></html>

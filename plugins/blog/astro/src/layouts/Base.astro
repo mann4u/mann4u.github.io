@@ -8,7 +8,7 @@ interface Props {
 }
 const { title, description = siteDescription } = Astro.props;
 const navigation = [
-  { href: '/', label: '首页' },
+  { href: '/', label: '工作台' },
   { href: '/archive/', label: '文章列表' },
   { href: '/about/', label: '关于' },
 ];
@@ -27,7 +27,7 @@ const isActive = (href: string) => href === '/'
   </head>
   <body>
     <a href="#content" class="skip-link">跳到正文</a>
-    <div class="topbar"><div class="shell">FOOLMANN.COM</div></div>
+    <div class="topbar"><div class="shell">MANN / WRITING</div></div>
     <header class="masthead shell">
       <a class="site-title" href="/">{siteTitle}</a>
       <p class="site-description">{siteDescription}</p>

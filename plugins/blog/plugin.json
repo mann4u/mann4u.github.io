@@ -1,0 +1,1 @@
+{"id":"blog","title":"博客","subtitle":"WRITING","description":"生活、阅读与思考；保留原有文章归档。","version":"1.0.0","order":30,"entry":"index.html","tags":["文章","归档"],"build":"build.mjs","legacyRoutes":["archive","posts","about","_astro","weekend-route.svg","favicon.svg"]}
