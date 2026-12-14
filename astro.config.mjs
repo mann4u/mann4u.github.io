@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://foolmann.com',
+  site: 'https://mann4u.github.io',
   output: 'static',
   trailingSlash: 'always',
 });
