@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mann · Projects Agent</title>
+<style>
+:root{font:16px system-ui;color-scheme:dark;background:#13151b;color:#e7e9ef}body{max-width:760px;margin:40px auto;padding:0 20px}h1{font-size:2rem;margin-bottom:8px}p,.muted{color:#a9adba;line-height:1.6}section{background:#1d2029;border:1px solid #343848;border-radius:12px;padding:20px;margin:16px 0}textarea{box-sizing:border-box;width:100%;background:#141720;color:inherit;border:1px solid #545d73;border-radius:8px;padding:12px;font:inherit;resize:vertical}button{background:#ad9dff;color:#171325;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.6}li{margin:6px 0}a{color:#b9aaff}
+</style><body>
+<p class="muted">LOCAL PROTOTYPE / DEEPSEEK HARNESS</p><h1>Projects Agent</h1><p>仅本地使用 · 每次独立会话 · 只读项目目录。GitHub Pages 不会连接此服务。</p>
+<section><strong id="health">检查本地服务…</strong><ul id="projects"></ul></section>
+<section><form id="chat"><label for="question">询问 Mann 的公开项目</label><p><textarea id="question" maxlength="1000" rows="3" required>列出公开项目，并说明哪个与插件化架构有关，附上仓库链接。</textarea></p><button id="send" disabled>运行 Agent</button></form></section>
+<section><strong>执行记录</strong><ol id="events" aria-live="polite"></ol><strong>回答</strong><pre id="answer" aria-live="polite">等待提问。</pre></section>
+<script type="module">
+const $=id=>document.getElementById(id);
+const event=message=>{const li=document.createElement('li');li.textContent=message;$('events').append(li);};
+let ready=false;
+try{
+ const health=await (await fetch('/api/health')).json();
+ ready=health.modelConfigured;
+ $('health').textContent=ready?'API Key 已配置；尚未验证模型连接':'未配置 DEEPSEEK_API_KEY（只读目录可用）';
+ const projects=await (await fetch('/api/projects')).json();
+ for(const p of projects){const li=document.createElement('li'),a=document.createElement('a');a.href=p.url;a.textContent=p.name;a.target='_blank';a.rel='noopener noreferrer';li.append(a,' — '+p.summary);$('projects').append(li);}
+}catch{$('health').textContent='本地服务不可用';}
+$('send').disabled=!ready;
+$('chat').addEventListener('submit',async e=>{
+ e.preventDefault();$('send').disabled=true;$('events').replaceChildren();$('answer').textContent='处理中…';
+ try{
+ const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value})});
+ if(!response.ok)throw Error((await response.json()).error);
+ const reader=response.body.getReader();const decoder=new TextDecoder();let buffer='',doneAnswer=false;
+ function consume(frame){if(!frame.startsWith('data: '))return;const data=JSON.parse(frame.slice(6));if(data.type==='status')event(data.message);if(data.type==='tool_call')event('调用 '+data.name);if(data.type==='tool_result')event((data.ok?'完成 ':'失败 ')+data.name);if(data.type==='answer'){$('answer').textContent=data.answer;doneAnswer=true;}if(data.type==='error')throw Error(data.message);}
+ for(;;){const {value,done}=await reader.read();buffer+=decoder.decode(value,{stream:!done});let index;while((index=buffer.indexOf('\n\n'))!==-1){const frame=buffer.slice(0,index);buffer=buffer.slice(index+2);consume(frame);}if(done)break;}
+ if(!doneAnswer)throw Error('连接结束但未收到回答');
+ }catch(err){$('answer').textContent=err.message;}finally{$('send').disabled=!ready;}
+});
+</script></body></html>

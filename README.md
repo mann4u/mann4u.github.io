@@ -61,6 +61,8 @@ plugins/hello/
 
 **隔离边界**：构建脚本以当前开发者权限运行，并非操作系统沙箱；运行时 iframe 不共享宿主 DOM，但浏览器资源耗尽、共享宿主代码错误、公共依赖故障不能保证完全隔离。真实外部插件与 AI Agent 需要额外安全边界。
 
-## DSH 接入方向
+## DSH 本地原型
 
-看 [docs/architecture.md](docs/architecture.md)。目前实现静态 presentation host；完整 DSH 是未来的 Agent 服务层，尚未接入。
+新增 [agent/](agent/README.md)：独立本地 Projects Agent，使用官方 DSH SDK 和三个只读项目工具。Projects 前端和 Agent 共享项目目录。真实运行时已通过无付费 API 调用的集成测试（本机脚本化模型端点）；尚未连接真实云端模型、尚未面向公网部署。
+
+详情见 [docs/architecture.md](docs/architecture.md)。GitHub Pages 依然独立运行，无须安装 Agent 依赖。

@@ -1,1 +1,1 @@
-{"id":"projects","title":"项目","subtitle":"PROJECTS","description":"公开 GitHub 仓库与正在构建的作品。","version":"1.0.0","order":20,"entry":"index.html","tags":["开源","代码"]}
+{"id":"projects","title":"项目","subtitle":"PROJECTS","description":"公开 GitHub 仓库与正在构建的作品。","version":"1.1.0","order":20,"entry":"index.html","tags":["开源","代码"],"build":"build.mjs"}
